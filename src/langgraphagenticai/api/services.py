@@ -8,7 +8,7 @@ from langgraphagenticai.graph.graph_builder import GraphBuilder
 # Keep ONE checkpointer instance so memory persists while server runs
 checkpointer = MemorySaver()
 
-def run_usecase_graph(provider: str, model: str, api_key: str, usecase: str, thread_id: str | None, message: str):  
+def run_usecase_graph(provider: str, model: str, api_key: str, usecase: str, thread_id: str | None, message: str,tavily_api_key=None):  
     
     tid = thread_id or str(uuid.uuid4())
     # 2) Create the LLM (Groq)
@@ -18,7 +18,7 @@ def run_usecase_graph(provider: str, model: str, api_key: str, usecase: str, thr
     llm = get_groq_llm(model=model, api_key=api_key)
 
       # 3) Build graph
-    gb = GraphBuilder(model=llm, checkpointer=checkpointer)
+    gb = GraphBuilder(model=llm, checkpointer=checkpointer, tavily_api_key=tavily_api_key)
     app = gb.setup_graph(usecase)
     # 4) initial state: put user's message into messages
     input_state = {"messages": [HumanMessage(content=message)]}

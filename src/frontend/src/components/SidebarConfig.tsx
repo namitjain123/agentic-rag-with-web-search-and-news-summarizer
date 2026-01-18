@@ -7,6 +7,9 @@ type Props = {
   model: string;
   apiKey: string;
   usecase: string;
+  tavilyApiKey: string;                 // ✅ add
+  setTavilyApiKey: (v: string) => void; // ✅ add
+
 
   setProvider: (v: string) => void;
   setModel: (v: string) => void;
@@ -56,6 +59,22 @@ export default function SidebarConfig(props: Props) {
         <option value="">Select</option>
         {props.usecases.map(u => <option key={u} value={u}>{u}</option>)}
       </select>
+      {props.usecase === "web_search_chatbot" && (
+  <>
+    <label>Tavily API Key</label>
+    <input
+      type="password"
+      value={props.tavilyApiKey}
+      onChange={(e) => props.setTavilyApiKey(e.target.value)}
+      placeholder="tvly-..."
+      style={{ width: "100%", marginBottom: 12 }}
+    />
+    <div style={{ fontSize: 12, color: "#666", marginBottom: 12 }}>
+      Required only for Web Search usecase.
+    </div>
+  </>
+)}
+
     </div>
   );
 }

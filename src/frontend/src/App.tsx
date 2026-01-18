@@ -14,6 +14,8 @@ export default function App() {
   const [model, setModel] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [usecase, setUsecase] = useState("");
+  const [tavilyApiKey, setTavilyApiKey] = useState("");
+
 
   const [threadId, setThreadId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -38,6 +40,12 @@ export default function App() {
   async function onSend() {
     if (!input.trim()) return;
 
+    if (usecase === "web_search_chatbot" && !tavilyApiKey.trim()) {
+  alert("Please enter your Tavily API key for Web Search usecase.");
+  return;
+}
+
+
     // add user msg
     const userMsg: Msg = { role: "user", content: input };
     setMessages(prev => [...prev, userMsg]);
@@ -48,7 +56,8 @@ export default function App() {
       api_key: apiKey,
       usecase,
       thread_id: threadId,
-      message: input
+      message: input,
+      tavily_api_key: usecase === "web_search_chatbot" ? tavilyApiKey : null
     };
 
     setInput("");
@@ -70,10 +79,12 @@ export default function App() {
         model={model}
         apiKey={apiKey}
         usecase={usecase}
+        tavilyApiKey={tavilyApiKey}
         setProvider={setProvider}
         setModel={setModel}
         setApiKey={setApiKey}
         setUsecase={setUsecase}
+        setTavilyApiKey={setTavilyApiKey}
       />
 
       <ChatWindow

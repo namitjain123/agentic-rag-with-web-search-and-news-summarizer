@@ -8,6 +8,7 @@ class ChatRequest(BaseModel):
     usecase: str
     thread_id: Optional[str] = None
     message: str
+    tavily_api_key: Optional[str] = None
 
 class ChatResponse(BaseModel):
     thread_id: str
@@ -21,3 +22,5 @@ class ModelResponse(BaseModel):
 
 class UsecaseResponse(BaseModel):
     usecases: List[str]
+
+    
